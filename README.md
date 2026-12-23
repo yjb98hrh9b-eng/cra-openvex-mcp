@@ -1,6 +1,10 @@
 # cra-openvex-mcp 1.0.0
 
-[Open the local-processing studio](https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/) · [Source](https://github.com/yjb98hrh9b-eng/cra-openvex-mcp)
+Generate a CycloneDX SBOM and OpenVEX draft locally and calculate Article 14 reporting dates.
+
+[Technical documentation](https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/) · [MIT license](LICENSE)
+
+> MIT open-source technical documentation and offline demo only. This GitHub Pages site does not host a storefront, process orders, or facilitate payments. AI-assisted automated engineering workflow.
 
 Python 3.10+ · MIT · zero runtime dependencies. Run from source or install with `python3 -m pip install .` for the `cra-openvex-mcp` command.
 
@@ -32,13 +36,3 @@ Use a trusted local client with restricted filesystem access. Manifest paths are
 - **Severe incidents impacting product security (Art. 14(3)–(4)):** `24h` early warning + `72h` notification from awareness; **`1-month` final report from the `72h` notification** (distinct from vulnerability tracking; not computed by this helper).
 
 Direct-manifest CycloneDX 1.5 output does **NOT** resolve transitive lockfiles or perform vulnerability scanning. This planning aid neither submits filings to ENISA SRP / CSIRTs nor constitutes **CRA conformity assessment, CE marking, ENISA approval, legal compliance certification, or legal advice**.
-
-## Optional services
-
-CRA SecOps Automated Studio is AI-assisted and automated. The MIT core runs independently of paid services. **Payment-first policy:** confirm scope first; custom production starts only after verified advance USDT (TRC20) payment (the browser generator is free). Public issues must contain no sensitive data.
-
-- [CRA-VEX-09](https://github.com/yjb98hrh9b-eng/cra-openvex-mcp/issues/new?template=01_vex_9.yml) · Express dossier, SBOM and OpenVEX · 9 USDT
-- [CRA-CI-39](https://github.com/yjb98hrh9b-eng/cra-openvex-mcp/issues/new?template=02_ci_39.yml) · GitHub Actions automation · 39 USDT
-- [CRA-PIPE-149](https://github.com/yjb98hrh9b-eng/cra-openvex-mcp/issues/new?template=03_pipe_149.yml) · Multi-repo triage and quarterly audits · 149 USDT setup plus 49 USDT monthly
-
-TRON TRC20 only. Official USDT contract `TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t`. Recipient `TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4`. No automatic settlement verification.
