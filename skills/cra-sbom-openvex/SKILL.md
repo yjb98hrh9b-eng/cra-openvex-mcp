@@ -13,4 +13,4 @@ For MCP launch `cra-openvex-mcp` over stdio, initialize, send notifications/init
 Call generate_cyclonedx_sbom with inline manifest_path_or_text, diff_sbom_components with two JSON strings,
 generate_openvex_statement with reviewed status and build_cra_art14_dossier with confirmed times.
 Never infer active exploitation from a dependency match. Verify versions against release evidence.
-Review author, affected products, user actions and statutory scope with the responsible manufacturer. No filing is automatic.
+Review author, affected products, user actions and statutory scope with the responsible manufacturer. Distinguish Art. 14(1)–(2) actively exploited vulnerabilities (14-day final report from measure availability) from Art. 14(3)–(4) severe incidents (1-month final report from 72h notification). Direct-manifest SBOMs do not resolve transitive lockfiles. No filing is automatic, and output does not constitute CRA conformity assessment, CE marking, ENISA approval, or legal advice.

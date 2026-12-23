@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Express dossier, SBOM and OpenVEX · 9 USDT. Public request only. Omit vulnerability details, secrets and personal information.
-        Confirm scope and delivery before payment via the [studio](https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/).
+        Confirm scope first; custom production starts only after verified advance USDT (TRC20) payment via the [studio](https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/). Planning aid only — not CRA conformity assessment or legal advice.
   - type: textarea
     id: scope
     attributes:

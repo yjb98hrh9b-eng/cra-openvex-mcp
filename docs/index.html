@@ -38,19 +38,19 @@ button{background:#69efd0;color:#061a24;font:600 14px system-ui;border:0;border-
 <label>Corrective or mitigating measure available · UTC<input type="datetime-local" step="1" id="measure"></label></section>
 <section><b>02 / REPORTING WINDOW</b><h2 style="margin-top:16px">Article 14 · Active exploitation</h2>
 <table><thead><tr><th>Report</th><th style="text-align:right">Due in UTC</th></tr></thead><tbody><tr><td>Early warning · 24h</td><td id="early"></td></tr><tr><td>Notification · 72h</td><td id="notice"></td></tr><tr><td>Final report · 14d</td><td id="final"></td></tr></tbody></table>
-<p>Report without undue delay to the coordinating CSIRT and ENISA via the Single Reporting Platform. The first two limits run from awareness. The last runs from measure availability.</p>
+<p>Report without undue delay to the coordinating CSIRT and ENISA via the Single Reporting Platform. <strong>Actively exploited vulnerabilities (Art. 14(1)&ndash;(2)):</strong> 24h early warning &amp; 72h notification from awareness; <strong>14-day final report</strong> after corrective/mitigating measure availability. <strong>Severe incidents (Art. 14(3)&ndash;(4)):</strong> separate track with a <strong>1-month final report from the 72h notification</strong> (not calculated above).</p>
 <b>03 / EXPORT</b><p id="err" role="alert"></p>
 <div class="row"><button id="sb">↓ CycloneDX 1.5</button><button id="vx">↓ OpenVEX 0.2.0</button></div>
 <details><summary id="count">Preview SBOM</summary><pre id="bom"></pre></details><details><summary>Preview OpenVEX</summary><pre id="vex"></pre></details>
-<small>Direct declarations only. Ranges stay unresolved. Review the evidence and author before publication. No filing is sent.</small></section></main>
+<small>Direct declarations only &mdash; transitive lockfiles are NOT resolved. Ranges stay unresolved. Review evidence and author before publication. No filing is sent; does NOT constitute CRA conformity assessment, CE marking, ENISA approval, or legal advice.</small></section></main>
 <h2 id="packs">Optional implementation packs</h2><div class="cards">
 <article><b>CRA-VEX-09</b><h3>Express dossier</h3><p>CRA Art. 14 dossier, SBOM &amp; OpenVEX Pack</p><button>9 USDT</button></article>
 <article><b>CRA-CI-39</b><h3>GitHub Actions CI Pack</h3><p>Auto-SBOM, OpenVEX PR Gate &amp; Release Diff</p><button>39 USDT</button></article>
 <article><b>CRA-PIPE-149</b><h3>Continuous triage</h3><p>Multi-repo CRA continuous triage &amp; quarterly audit pack. 49 USDT monthly after setup.</p><button>149 USDT setup</button></article></div>
 <dialog id="pay"><div class="row"><b>TRON · TRC20 ONLY</b><button class="alt" id="closePay">Close</button></div><h2 id="order"></h2><p id="terms"></p>
-<p>Confirm scope, availability and delivery via the public order form before transferring funds. Never post vulnerability details, secrets or private manifests. Transfers are irreversible. This page cannot verify payment.</p>
+<p>Confirm scope and delivery via the public order form first. Custom production starts only after verified advance USDT (TRC20) payment (the browser generator above is free). Never post vulnerability details, secrets or private manifests. Transfers are irreversible. This page cannot verify payment.</p>
 Official USDT contract<br><code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code><p>Send only TRC20 USDT to this recipient</p><code>TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4</code><p><a id="issue">Open order form ↗</a></p></dialog>
-<footer>CRA SecOps Automated Studio · AI-assisted automated studio · MIT open core · Independent planning aid. No legal advice or ENISA affiliation. <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a> · Article 14 applies from 11 September 2026.</footer>
+<footer>CRA SecOps Automated Studio · AI-assisted automated studio · MIT open core · Independent planning aid — NOT CRA conformity assessment, CE marking, ENISA approval, or legal advice. <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a> · Art. 14 reporting live since 11 Sep 2026; main obligations apply 11 Dec 2027.</footer>
 <script>
 const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
 $('aware').value=new Date().toISOString().slice(0,19);
