@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cra-openvex-mcp"
+version = "1.0.0"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+readme = "README.md"
+description = "Local CycloneDX, OpenVEX and CRA Article 14 reporting tools"
+
+[project.scripts]
+cra-openvex-mcp = "cra_openvex_mcp:main"
+
+[tool.setuptools]
+py-modules = ["cra_openvex_mcp"]

@@ -1,0 +1,16 @@
+name: "CRA-PIPE-149"
+description: "Continuous triage · 149 USDT setup plus 49 USDT monthly"
+title: "[CRA-PIPE-149] Scope request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Continuous triage · 149 USDT setup plus 49 USDT monthly. Public request only. Omit vulnerability details, secrets and personal information.
+        Confirm scope and delivery before payment via the [studio](https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/).
+  - type: textarea
+    id: scope
+    attributes:
+      label: Public scope
+      description: List ecosystem, approximate repository count and requested deliverables.
+    validations:
+      required: true

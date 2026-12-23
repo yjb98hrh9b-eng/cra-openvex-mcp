@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Article 14 studio · CRA SBOM & OpenVEX generator</title>
+<meta property="og:image" content="https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/banner.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{color-scheme:dark;background:#070e19;color:#edf4ff;font:15px/1.55 system-ui;margin:auto;width:min(94%,980px);padding:24px 0 56px}
+nav,header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{font:12px monospace;border-bottom:1px solid #27384e;padding-bottom:18px}a{color:#71e6cf;text-underline-offset:4px}nav a{color:#afc2db;text-decoration:none}a:hover{color:white;text-decoration:underline}
+main,.cards,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards{grid-template-columns:repeat(3,1fr)}
+section,article,dialog{background:#101c2c;border:1px solid #293d55;border-radius:14px;padding:22px;min-width:0}h1,h2,h3{letter-spacing:-.03em;line-height:1.2}h1{font-size:clamp(24px,4vw,36px);margin:14px 0}h2{font-size:20px;margin:0 0 14px}small,label,p,footer{color:#afc2da}label{display:block;font-size:13px;margin-top:12px}
+input,textarea,select,pre,code{font:13px/1.55 monospace;overflow-wrap:anywhere}input,textarea,select,pre{color:#def0ff;background:#070f1c;padding:10px;border:1px solid #30445e;border-radius:7px;width:100%;margin-top:5px}textarea{resize:vertical;color:#82ecd6}pre{max-height:230px;overflow:auto;white-space:pre-wrap}
+button{background:#69efd0;color:#061a24;font:600 14px system-ui;border:0;border-radius:8px;cursor:pointer;padding:12px 15px}button:hover{background:white}button:disabled{opacity:.45}button.alt{background:#20364f;color:white}button.alt:hover{background:#345174}b,strong,summary{color:#75ead3}summary{cursor:pointer;padding:10px 0}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:12px 0;text-align:left;border-bottom:1px solid #293e56}td:last-child{text-align:right;font:13px monospace;color:#84efd9}article{display:flex;flex-direction:column}article button{margin-top:auto}dialog{max-width:min(94%,500px);color:white}dialog::backdrop{background:#020713d9}footer{margin-top:30px;font-size:13px}#err{color:#ffb99c}#packs{margin-top:36px}[hidden]{display:none}
+@media(max-width:780px){main,.cards,.pair{grid-template-columns:1fr}section{padding:16px}}
+</style></head><body>
+<nav aria-label="Studio tools">
+<a href="https://yjb98hrh9b-eng.github.io/trc20-ops-toolkit/">trc20-ops-toolkit</a>
+<a href="https://yjb98hrh9b-eng.github.io/tron-usdt-mcp/">tron-usdt-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/cleanroom-guard-mcp/">cleanroom-guard-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/sheetforge-mcp/">sheetforge-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/eu-customs-pid-mcp/">eu-customs-pid-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/eudr-geojson-mcp/">eudr-geojson-mcp</a>
+<a href="https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/">cra-openvex-mcp</a>
+</nav>
+<img src="./banner.png" alt="EU CRA Article 14 SBOM & OpenVEX Generator" style="width:100%;max-width:980px;border-radius:12px;border:1px solid #334155;margin:14px 0">
+<header><h1>Prepare a vulnerability report</h1><a href="https://github.com/yjb98hrh9b-eng/cra-openvex-mcp">Get CLI + MCP ↗</a></header>
+<p>Paste a manifest to draft two JSON files and check reporting deadlines. Samples are fictional. All processing stays in this tab.</p>
+<main><section id="inputs"><div class="row"><b>01 / SOURCE</b><button class="alt" id="sample">Try Python sample</button></div>
+<label>package.json or requirements.txt<textarea id="raw" rows="6" spellcheck="false">{
+  "dependencies": {
+    "demo-kit": "2.1.0",
+    "@example/core": "^3.0.0"
+  }
+}</textarea></label>
+<div class="pair"><label>Product &amp; version<input id="product" value="Demo API 1.2"></label><label>CVE identifier<input id="cve" value="CVE-2026-12345"></label></div>
+<label>OpenVEX status<select id="status"><option>under_investigation</option><option>affected</option><option>not_affected</option><option>fixed</option></select></label>
+<label hidden id="whyLabel">Evidence-based justification<select id="why"><option value="">Choose a reason</option><option>component_not_present</option><option>vulnerable_code_not_present</option><option>vulnerable_code_not_in_execute_path</option><option>vulnerable_code_cannot_be_controlled_by_adversary</option><option>inline_mitigations_already_exist</option></select></label>
+<label hidden id="actLabel">Action for users<input id="act"></label>
+<label>Awareness of active exploitation · UTC<input type="datetime-local" step="1" id="aware"></label>
+<label>Corrective or mitigating measure available · UTC<input type="datetime-local" step="1" id="measure"></label></section>
+<section><b>02 / REPORTING WINDOW</b><h2 style="margin-top:16px">Article 14 · Active exploitation</h2>
+<table><thead><tr><th>Report</th><th style="text-align:right">Due in UTC</th></tr></thead><tbody><tr><td>Early warning · 24h</td><td id="early"></td></tr><tr><td>Notification · 72h</td><td id="notice"></td></tr><tr><td>Final report · 14d</td><td id="final"></td></tr></tbody></table>
+<p>Report without undue delay to the coordinating CSIRT and ENISA via the Single Reporting Platform. The first two limits run from awareness. The last runs from measure availability.</p>
+<b>03 / EXPORT</b><p id="err" role="alert"></p>
+<div class="row"><button id="sb">↓ CycloneDX 1.5</button><button id="vx">↓ OpenVEX 0.2.0</button></div>
+<details><summary id="count">Preview SBOM</summary><pre id="bom"></pre></details><details><summary>Preview OpenVEX</summary><pre id="vex"></pre></details>
+<small>Direct declarations only. Ranges stay unresolved. Review the evidence and author before publication. No filing is sent.</small></section></main>
+<h2 id="packs">Optional implementation packs</h2><div class="cards">
+<article><b>CRA-VEX-09</b><h3>Express dossier</h3><p>CRA Art. 14 dossier, SBOM &amp; OpenVEX Pack</p><button>9 USDT</button></article>
+<article><b>CRA-CI-39</b><h3>GitHub Actions CI Pack</h3><p>Auto-SBOM, OpenVEX PR Gate &amp; Release Diff</p><button>39 USDT</button></article>
+<article><b>CRA-PIPE-149</b><h3>Continuous triage</h3><p>Multi-repo CRA continuous triage &amp; quarterly audit pack. 49 USDT monthly after setup.</p><button>149 USDT setup</button></article></div>
+<dialog id="pay"><div class="row"><b>TRON · TRC20 ONLY</b><button class="alt" id="closePay">Close</button></div><h2 id="order"></h2><p id="terms"></p>
+<p>Confirm scope, availability and delivery via the public order form before transferring funds. Never post vulnerability details, secrets or private manifests. Transfers are irreversible. This page cannot verify payment.</p>
+Official USDT contract<br><code>TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t</code><p>Send only TRC20 USDT to this recipient</p><code>TAorvWoGSp28P47ANHbsVFQmMgEgPP4xC4</code><p><a id="issue">Open order form ↗</a></p></dialog>
+<footer>CRA SecOps Automated Studio · AI-assisted automated studio · MIT open core · Independent planning aid. No legal advice or ENISA affiliation. <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847</a> · Article 14 applies from 11 September 2026.</footer>
+<script>
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
+$('aware').value=new Date().toISOString().slice(0,19);
+function inventory(raw){
+ if(!raw) throw Error('Paste a manifest first.');
+ const items=new Map(), npm=raw.startsWith('{');
+ function add(name,spec){
+  if(!/^(?:@[\w.-]+\/)?[\w.-]+$/.test(name)||typeof spec!=='string')throw Error('Check dependency names and versions.');
+  let purl='pkg:'+(npm?'npm/':'pypi/')+name.replace('@','%40');
+  const c={type:'library',name:name.split('/').pop()};
+  if(name.includes('/'))c.group=name.split('/')[0];
+  const pin=spec.match(npm?/^v?(\d+\.\d+\.\d+[\w.+-]*)$/:/^==\s*([\w.+!-]+)$/);
+  if(pin){c.version=pin[1];purl+='@'+encodeURIComponent(c.version)}
+  else if(spec)c.properties=[{name:'declaredRange',value:spec}];
+  items.set(purl,{...c,purl});
+ }
+ if(npm){
+  const data=JSON.parse(raw);
+  for(const [name,spec] of Object.entries({...data.devDependencies,...data.dependencies,...data.optionalDependencies}))add(name,spec);
+ }else for(let line of raw.split('\n')){
+  line=line.split(/[;#]/)[0].trim();if(!line)continue;
+  const m=line.match(/^([\w.-]+)(?:\[[^\]]+\])?\s*((?:[<>=!~].*)?)$/);
+  if(!m)throw Error('Use package.json or simple Python requirements.');
+  add(m[1].toLowerCase().replace(/[-_.]+/g,'-'),m[2]);
+ }
+ return {bomFormat:'CycloneDX',specVersion:'1.5',version:1,components:[...items.values()]};
+}
+function render(){
+ const status=val('status'),id=val('cve').toUpperCase();
+ $('whyLabel').hidden=status!=='not_affected';$('actLabel').hidden=status!=='affected';
+ for(const [out,field,h] of [['early','aware',24],['notice','aware',72],['final','measure',336]]){
+  const t=$(field).valueAsNumber;
+  $(out).textContent=Number.isFinite(t)?new Date(t+h*3600000).toISOString().replace('T',' ').replace('.000Z','Z'):field==='measure'?'Awaiting measure':'Enter awareness';
+ }
+ $('sb').disabled=$('vx').disabled=true;
+ $('err').textContent=$('bom').textContent=$('vex').textContent='';$('count').textContent='Preview SBOM';
+ try{
+  const bom=inventory(val('raw'));
+  $('count').textContent='Preview SBOM · '+bom.components.length+' components';
+  $('bom').textContent=JSON.stringify(bom,null,2);$('sb').disabled=false;
+  if(!val('product')||!/^CVE-\d{4}-\d{4,}$/.test(id))throw Error('Enter a product and valid CVE ID.');
+  const s={products:[{'@id':'urn:product:'+encodeURIComponent(val('product'))}],vulnerability:{'@id':'https://www.cve.org/CVERecord?id='+id,name:id},status};
+  if(status==='affected'&&!(s.action_statement=val('act')))throw Error('Specify a user action.');
+  if(status==='not_affected'&&!(s.justification=val('why')))throw Error('Select a justification.');
+  $('vex').textContent=JSON.stringify({'@context':'https://openvex.dev/ns/v0.2.0','@id':'urn:uuid:'+crypto.randomUUID(),author:'CRA SecOps Automated Studio',timestamp:new Date().toISOString(),version:1,statements:[s]},null,2);
+  $('vx').disabled=false;
+ }catch(e){$('err').textContent=e.message}
+}
+$('inputs').oninput=render;
+$('sample').onclick=()=>{$('raw').value='example-lib==2.0.1\nsample_api>=1.0';render()};
+for(const [button,source,file] of [['sb','bom','sbom.cdx.json'],['vx','vex','openvex.json']]){
+ $(button).onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(source).textContent],{type:'application/json'}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+}
+document.querySelectorAll('article button').forEach((btn,i)=>btn.onclick=()=>{
+ $('order').textContent=btn.parentNode.querySelector('b').textContent+' · '+btn.textContent;
+ $('terms').textContent=btn.parentNode.querySelector('p').textContent;
+ $('issue').href='https://github.com/yjb98hrh9b-eng/cra-openvex-mcp/issues/new?template='+['01_vex_9','02_ci_39','03_pipe_149'][i]+'.yml';
+ $('pay').showModal();
+});
+$('closePay').onclick=()=>$('pay').close();render();
+</script></body></html>
