@@ -1,5 +1,7 @@
 # cra-openvex-mcp 1.0.0
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-yjb98hrh9b-eng-cra-openvex-mcp-9e43aea1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-yjb98hrh9b-eng-cra-openvex-mcp-9e43aea1)
+
 Generate a CycloneDX SBOM and OpenVEX draft locally and calculate Article 14 reporting dates.
 
 [Technical documentation](https://yjb98hrh9b-eng.github.io/cra-openvex-mcp/) · [MIT license](LICENSE)
