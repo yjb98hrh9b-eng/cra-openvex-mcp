@@ -36,3 +36,23 @@ Use a trusted local client with restricted filesystem access. Manifest paths are
 - **Severe incidents impacting product security (Art. 14(3)–(4)):** `24h` early warning + `72h` notification from awareness; **`1-month` final report from the `72h` notification** (distinct from vulnerability tracking; not computed by this helper).
 
 Direct-manifest CycloneDX 1.5 output does **NOT** resolve transitive lockfiles or perform vulnerability scanning. This planning aid neither submits filings to ENISA SRP / CSIRTs nor constitutes **CRA conformity assessment, CE marking, ENISA approval, legal compliance certification, or legal advice**.
+
+---
+
+## Managed 24h Batch Audits & Commercial Integration (AutoOps Studio)
+
+Need a turnkey 24-hour batch run, custom automation adapter, or zero-macro Excel deliverable built on top of this MIT tool?
+
+**EU CRA OpenVEX & SBOM Technical Triage Pack**
+
+| Fixed-Price Package | Included Deliverable (24h turnaround) |
+|---|---|
+| **Tier 1 — Express Draft ($29 / 24h)** | CycloneDX 1.5 manifest export & OpenVEX draft template for 1 repository manifest. |
+| **Tier 2 — Repo Triage ($49 / 24h)** | Up to 3 repositories structured with OpenVEX drafts + CRA Article 14 timeline checklist. |
+| **Tier 3 — Full Pack ($129 / 24h)** | Multi-repo OpenVEX/SBOM evidence bundle + zero-macro `.xlsx` vulnerability status register. |
+
+- **How ordering works (no upfront risk to either side):**
+  1. Open a structured **[24h Commercial Service Request](https://github.com/yjb98hrh9b-eng/cra-openvex-mcp/issues/new?template=commercial_service_request.yml)** or email **`24vivo@proton.me`** (`Subject: cra-openvex-mcp — Tier`).
+  2. Receive written scope confirmation + a locked invoice reference (`A-ORD-...`) supporting **`USDT (TRC20)`** directly or multi-chain **`USDC` (Base / Solana / Arbitrum / Polygon / Ethereum), `BTC`, `ETH`, `SOL`** via non-custodial settlement.
+  3. **Custom production starts only after written scope agreement and verified prepayment.**
+- **Disclosure:** AutoOps Studio is an async-only, AI-assisted engineering studio delivering deterministic, test-verified outputs (no voice/video calls; no legal/regulatory certification).
